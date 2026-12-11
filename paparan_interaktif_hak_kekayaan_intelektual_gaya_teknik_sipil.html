@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKI-ID-2026 | Paparan Teknis Hak Kekayaan Intelektual</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk untuk estetika teknis yang tajam -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            blueprint: {
+              950: '#091726',
+              900: '#0F2537',
+              800: '#132A46',
+              700: '#1D3E63',
+              600: '#2A5585',
+            },
+            concrete: {
+              50: '#F8FAFC',
+              100: '#F4F6F8',
+              200: '#E8ECEF',
+              300: '#D1D9E0',
+              400: '#94A3B8',
+            },
+            hazard: {
+              500: '#F59E0B',
+              600: '#D97706',
+            },
+            survey: {
+              500: '#EA580C',
+              600: '#C2410C',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Pola Grid Cetak Biru & Kertas Milimeter Blok Teknik */
+    .bg-blueprint-grid {
+      background-color: #0F2537;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+    }
+
+    .bg-drafting-paper {
+      background-color: #F4F6F8;
+      background-image:
+        linear-gradient(to right, rgba(15, 37, 55, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 37, 55, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Angka tabular untuk presisi spesifikasi teknik */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Garis arsir potongan melintang (Section Hatching) */
+    .hatch-pattern {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(15, 37, 55, 0.08),
+        rgba(15, 37, 55, 0.08) 4px,
+        transparent 4px,
+        transparent 10px
+      );
+    }
+
+    .hatch-hazard {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #F59E0B,
+        #F59E0B 8px,
+        #0F2537 8px,
+        #0F2537 16px
+      );
+    }
+
+    /* Simbol crosshair sudut gambar kerja */
+    .corner-ticks {
+      position: relative;
+    }
+    .corner-ticks::before,
+    .corner-ticks::after {
+      content: '';
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-color: #EA580C;
+      pointer-events: none;
+    }
+    .corner-ticks::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid;
+      border-left: 2px solid;
+    }
+    .corner-ticks::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid;
+      border-right: 2px solid;
+    }
+
+    /* Custom scrollbar minimalis & tegas */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0F2537;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A5585;
+      border: 1px solid #94A3B8;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F59E0B;
+    }
+  </style>
+</head>
+<body class="bg-drafting-paper text-blueprint-900 font-sans antialiased selection:bg-hazard-500 selection:text-blueprint-950">
+
+  <!-- STICKY TOP SCALE BAR & NAVIGATION -->
+  <header class="sticky top-0 z-50 bg-blueprint-950 text-concrete-100 border-b border-concrete-400/30">
+    <!-- Penggaris Ukur Progres Scroll (Scale Ruler) -->
+    <div class="relative w-full h-2.5 bg-blueprint-900 border-b border-concrete-400/20 overflow-hidden">
+      <div id="scroll-progress-bar" class="h-full bg-hazard-500 transition-all duration-75" style="width: 0%;"></div>
+      <!-- Tanda skala penggaris -->
+      <div class="absolute inset-0 flex justify-between px-2 pointer-events-none opacity-40">
+        <span class="w-px h-full bg-white"></span><span class="w-px h-1.5 bg-white"></span><span class="w-px h-1.5 bg-white"></span><span class="w-px h-1.5 bg-white"></span><span class="w-px h-full bg-white"></span>
+        <span class="w-px h-1.5 bg-white"></span><span class="w-px h-1.5 bg-white"></span><span class="w-px h-1.5 bg-white"></span><span class="w-px h-full bg-white"></span>
+        <span class="w-px h-1.5 bg-white"></span><span class="w-px h-1.5 bg-white"></span><span class="w-px h-1.5 bg-white"></span><span class="w-px h-full bg-white"></span>
+        <span class="w-px h-1.5 bg-white"></span><span class="w-px h-1.5 bg-white"></span><span class="w-px h-1.5 bg-white"></span><span class="w-px h-full bg-white"></span>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 shrink-0">
+        <span class="inline-flex items-center justify-center px-2 py-0.5 text-xs font-display font-bold tracking-wider bg-hazard-500 text-blueprint-950 rounded-[2px]">
+          DWG: HKI-ID-2026
+        </span>
+        <div class="hidden sm:flex flex-col text-[10px] leading-tight font-display tracking-wider text-concrete-300 uppercase tabular-nums">
+          <span class="font-bold text-white">ELANG PRAMUDYA ANANTA</span>
+          <span class="text-hazard-500 font-semibold">25040100008</span>
+        </div>
+      </div>
+
+      <!-- Navigasi Modul -->
+      <nav aria-label="Navigasi Modul Teknis" class="flex items-center gap-1 sm:gap-2 overflow-x-auto py-1 text-xs font-display font-semibold tracking-wide">
+        <a href="#modul-01" class="px-2.5 py-1.5 rounded-[2px] border border-transparent hover:border-hazard-500 hover:text-hazard-500 transition whitespace-nowrap">
+          01. TAKSONOMI
+        </a>
+        <a href="#modul-02" class="px-2.5 py-1.5 rounded-[2px] border border-transparent hover:border-hazard-500 hover:text-hazard-500 transition whitespace-nowrap">
+          02. DURASI & SIMULASI
+        </a>
+        <a href="#modul-03" class="px-2.5 py-1.5 rounded-[2px] border border-transparent hover:border-hazard-500 hover:text-hazard-500 transition whitespace-nowrap">
+          03. ALUR KONSTRUKSI
+        </a>
+        <a href="#modul-04" class="px-2.5 py-1.5 rounded-[2px] border border-transparent hover:border-hazard-500 hover:text-hazard-500 transition whitespace-nowrap">
+          04. UJI DIAGNOSTIK
+        </a>
+        <a href="#modul-05" class="px-2.5 py-1.5 rounded-[2px] border border-transparent hover:border-hazard-500 hover:text-hazard-500 transition whitespace-nowrap">
+          05. REFERENSI
+        </a>
+      </nav>
+
+      <div class="hidden lg:flex items-center gap-2 text-xs font-display text-concrete-400 tabular-nums">
+        <span>ELEVASI SCROLL:</span>
+        <span id="scroll-percent-label" class="text-hazard-500 font-bold">000%</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION: BLUEPRINT HEADER & DRAWING TITLE BLOCK -->
+  <section class="bg-blueprint-grid text-white border-b-4 border-hazard-500 relative overflow-hidden">
+    <!-- Koordinat Sumbu Atas (Grid A - D) -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+      <div class="grid grid-cols-4 border-b border-concrete-400/25 pb-2 text-[11px] font-display tracking-widest text-concrete-400">
+        <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded-full border border-concrete-400/60 inline-flex items-center justify-center text-[10px]">A</span> SUMBU-01</div>
+        <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded-full border border-concrete-400/60 inline-flex items-center justify-center text-[10px]">B</span> SUMBU-02</div>
+        <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded-full border border-concrete-400/60 inline-flex items-center justify-center text-[10px]">C</span> SUMBU-03</div>
+        <div class="flex items-center justify-end gap-1.5">SUMBU-04 <span class="w-4 h-4 rounded-full border border-concrete-400/60 inline-flex items-center justify-center text-[10px]">D</span></div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Kolom Kiri: Judul Utama & Intisari Struktural -->
+        <div class="lg:col-span-7 flex flex-col justify-between border border-concrete-400/30 bg-blueprint-900/80 p-6 sm:p-8 corner-ticks">
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 mb-4 border border-hazard-500/60 bg-hazard-500/10 text-hazard-500 text-xs font-display font-semibold tracking-wider uppercase rounded-[2px]">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4" />
+              </svg>
+              DOKUMEN SPESIFIKASI HUKUM & REKAYASA
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.12] text-white mb-5">
+              HAK KEKAYAAN INTELEKTUAL (HKI):
+              <span class="block text-hazard-500 mt-1">Fondasi Hukum &amp; Rekayasa Inovasi</span>
+            </h1>
+
+            <!-- Garis Dimensi Teknis -->
+            <div class="flex items-center gap-2 my-5 text-concrete-400 text-[11px] font-display">
+              <span>|&lt;---</span>
+              <div class="h-px bg-concrete-400/40 flex-1"></div>
+              <span class="px-2 py-0.5 border border-concrete-400/40 text-concrete-200">BENTANG PERLINDUNGAN ASET TAKBERWUJUD</span>
+              <div class="h-px bg-concrete-400/40 flex-1"></div>
+              <span>---&gt;|</span>
+            </div>
+
+            <p class="text-concrete-200 text-sm sm:text-base leading-relaxed max-w-2xl">
+              Layaknya struktur bangunan yang memerlukan fondasi dalam, penulangan terukur, dan sertifikat laik fungsi, setiap karya cipta, invensi teknologi, metode konstruksi, maupun identitas komersial memerlukan perlindungan <strong class="text-white font-semibold">Kekayaan Intelektual</strong> agar memiliki kepastian hukum, nilai ekonomi, dan daya saing berkelanjutan.
+            </p>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-concrete-400/25 flex flex-wrap items-center gap-3">
+            <a href="#modul-01" class="inline-flex items-center gap-2 px-5 py-3 bg-hazard-500 hover:bg-hazard-600 text-blueprint-950 font-display font-bold text-xs sm:text-sm tracking-wider uppercase rounded-[2px] transition">
+              <span>INSPEKSI STRUKTUR HKI</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#modul-02" class="inline-flex items-center gap-2 px-5 py-3 border border-concrete-400/50 hover:border-white text-white font-display font-semibold text-xs sm:text-sm tracking-wider uppercase rounded-[2px] transition">
+              <span>SIMULASI MASA BERLAKU</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Drawing Title Block (Stempel Gambar Kerja Teknik Sipil) -->
+        <div class="lg:col-span-5 border-2 border-concrete-300/80 bg-blueprint-950 text-concrete-100 flex flex-col justify-between font-display">
+          <!-- Header Title Block -->
+          <div class="border-b-2 border-concrete-300/80 p-4 flex items-center justify-between bg-blueprint-900">
+            <div>
+              <span class="text-[10px] tracking-widest text-concrete-400 block">LEMBAR KERJA TEKNIS</span>
+              <span class="text-sm font-bold tracking-wider text-hazard-500">TITLE BLOCK // SPESIFIKASI SISTEM</span>
+            </div>
+            <!-- Simbol Proyeksi Ortogonal Amerika/Eropa -->
+            <svg class="w-12 h-7 text-concrete-300" viewBox="0 0 64 36" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="16" cy="18" r="10" />
+              <circle cx="16" cy="18" r="5" />
+              <line x1="2" y1="18" x2="62" y2="18" stroke-dasharray="3 2" />
+              <line x1="16" y1="4" x2="16" y2="32" stroke-dasharray="3 2" />
+              <polygon points="36,13 54,8 54,28 36,23" />
+            </svg>
+          </div>
+
+          <!-- Tabel Metadata Proyek -->
+          <div class="divide-y divide-concrete-400/30 text-xs flex-1">
+            <div class="grid grid-cols-3">
+              <div class="p-3 border-r border-concrete-400/30 text-concrete-400 uppercase text-[11px]">No. Dokumen</div>
+              <div class="col-span-2 p-3 font-bold text-white tabular-nums">HKI-ID-2026 / REV-03</div>
+            </div>
+            <div class="grid grid-cols-3">
+              <div class="p-3 border-r border-concrete-400/30 text-concrete-400 uppercase text-[11px]">Penyusun / NIM</div>
+              <div class="col-span-2 p-3 font-bold text-hazard-500 leading-snug tabular-nums">
+                ELANG PRAMUDYA ANANTA<br />
+                <span class="text-white font-semibold">25040100008</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-3">
+              <div class="p-3 border-r border-concrete-400/30 text-concrete-400 uppercase text-[11px]">Yurisdiksi</div>
+              <div class="col-span-2 p-3 font-semibold text-white">Republik Indonesia (DJKI Kemenkum RI)</div>
+            </div>
+            <div class="grid grid-cols-3">
+              <div class="p-3 border-r border-concrete-400/30 text-concrete-400 uppercase text-[11px]">Standar Global</div>
+              <div class="col-span-2 p-3 text-concrete-200">WIPO Conventions &amp; WTO-TRIPS Agreement</div>
+            </div>
+            <div class="grid grid-cols-3">
+              <div class="p-3 border-r border-concrete-400/30 text-concrete-400 uppercase text-[11px]">Klasifikasi</div>
+              <div class="col-span-2 p-3 text-concrete-200">2 Pilar Utama / 7 Rezim Perlindungan</div>
+            </div>
+            <div class="grid grid-cols-3">
+              <div class="p-3 border-r border-concrete-400/30 text-concrete-400 uppercase text-[11px]">Status Regulasi</div>
+              <div class="col-span-2 p-3 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
+                <span class="font-bold text-emerald-400 tracking-wide">AKTIF &amp; BERLAKU (TERMASUK UU 65/2024)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer Title Block -->
+          <div class="border-t-2 border-concrete-300/80 grid grid-cols-3 text-[11px] bg-blueprint-900">
+            <div class="p-2.5 border-r border-concrete-400/30">
+              <span class="text-concrete-400 block text-[9px]">SATUAN</span>
+              <span class="font-bold">TAHUN / HUKUM</span>
+            </div>
+            <div class="p-2.5 border-r border-concrete-400/30">
+              <span class="text-concrete-400 block text-[9px]">TOLERANSI</span>
+              <span class="font-bold">STRICT COMPLIANCE</span>
+            </div>
+            <div class="p-2.5">
+              <span class="text-concrete-400 block text-[9px]">LEMBAR</span>
+              <span class="font-bold text-hazard-500 tabular-nums">01 OF 05</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTEN UTAMA -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+    <!-- ===================================================================== -->
+    <!-- MODUL 01: ARSITEKTUR & TAKSONOMI HKI (INTERACTIVE BLUEPRINT EXPLORER) -->
+    <!-- ===================================================================== -->
+    <section id="modul-01" class="scroll-mt-20">
+      <!-- Header Seksi ala Gambar Kerja -->
+      <div class="border-2 border-blueprint-900 bg-white mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2 bg-blueprint-900 text-white text-xs font-display">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-hazard-500 text-blueprint-950 font-bold rounded-[2px]">MODUL 01</span>
+            <span class="tracking-wider uppercase">GRID A-1 // POTONGAN STRUKTURAL TAKSONOMI</span>
+          </div>
+          <span class="text-concrete-400">KLIK NODE UNTUK INSPEKSI SPESIFIKASI</span>
+        </div>
+        <div class="p-5 sm:p-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-blueprint-900 tracking-tight">
+              Arsitektur &amp; Taksonomi Kekayaan Intelektual
+            </h2>
+            <p class="text-sm text-slate-600 mt-1 max-w-3xl">
+              Sistem HKI nasional terbagi atas dua pilar utama: <strong>Hak Cipta (Copyright)</strong> yang bersifat deklaratif dan <strong>Hak Kekayaan Industri (Industrial Property)</strong> yang umumnya bersifat konstitutif (wajib daftar). Pilih salah satu komponen struktur di bawah untuk melihat spesifikasi hukumnya.
+            </p>
+          </div>
+          <div class="text-xs font-display text-survey-600 font-bold border border-survey-500 bg-survey-500/10 px-3 py-1.5 rounded-[2px] shrink-0">
+            7 REZIM HKI TERIDENTIFIKASI
+          </div>
+        </div>
+      </div>
+
+      <!-- Layout Interaktif 2 Kolom: Diagram Struktural (Kiri) + Panel Inspeksi Teknis (Kanan) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Diagram Pohon Struktural -->
+        <div class="lg:col-span-6 bg-white border-2 border-blueprint-900 p-5 sm:p-6">
+          <div class="text-xs font-display font-bold text-blueprint-800 uppercase tracking-wider mb-4 pb-2 border-b border-concrete-300 flex items-center justify-between">
+            <span>DIAGRAM STRUKTUR KEKAYAAN INTELEKTUAL</span>
+            <span class="text-concrete-400">SKEMA-01</span>
+          </div>
+
+          <!-- Pilar 1: Hak Cipta -->
+          <div class="mb-6">
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="w-3 h-3 bg-blueprint-900 inline-block"></span>
+              <span class="font-display font-bold text-xs uppercase tracking-wider text-blueprint-900">
+                PILAR I // HAK CIPTA &amp; HAK TERKAIT (DEKLARATIF)
+              </span>
+            </div>
+            <div class="pl-4 border-l-2 border-blueprint-900 space-y-2.5">
+              <button type="button" data-regime="hak-cipta" class="regime-btn w-full text-left p-3.5 border-2 border-blueprint-900 bg-blueprint-900 text-white rounded-[2px] transition flex items-center justify-between group">
+                <div>
+                  <span class="text-[10px] font-display tracking-widest uppercase text-hazard-500 block">KODE: HC-01 // UU 28/2014</span>
+                  <span class="font-display font-bold text-base">Hak Cipta &amp; Hak Terkait</span>
+                  <span class="block text-xs text-concrete-300 mt-0.5">Ilmu pengetahuan, seni, sastra, program komputer, gambar arsitektur</span>
+                </div>
+                <span class="font-display text-xs px-2 py-1 bg-hazard-500 text-blueprint-950 font-bold rounded-[2px]">AKTIF</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Pilar 2: Hak Kekayaan Industri -->
+          <div>
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="w-3 h-3 bg-survey-500 inline-block"></span>
+              <span class="font-display font-bold text-xs uppercase tracking-wider text-blueprint-900">
+                PILAR II // HAK KEKAYAAN INDUSTRI (KONSTITUTIF &amp; RAHASIA)
+              </span>
+            </div>
+            <div class="pl-4 border-l-2 border-survey-500 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button type="button" data-regime="paten" class="regime-btn text-left p-3 border border-concrete-300 hover:border-blueprint-900 bg-concrete-50 rounded-[2px] transition">
+                <span class="text-[10px] font-display tracking-widest uppercase text-survey-600 block">KI-01 // UU 13/2016 &amp; 65/2024</span>
+                <span class="font-display font-bold text-sm text-blueprint-900 block">Paten &amp; Paten Sederhana</span>
+                <span class="text-[11px] text-slate-600 block mt-0.5">Invensi solusi teknis produk/proses</span>
+              </button>
+
+              <button type="button" data-regime="merek" class="regime-btn text-left p-3 border border-concrete-300 hover:border-blueprint-900 bg-concrete-50 rounded-[2px] transition">
+                <span class="text-[10px] font-display tracking-widest uppercase text-survey-600 block">KI-02 // UU 20/2016</span>
+                <span class="font-display font-bold text-sm text-blueprint-900 block">Merek &amp; Indikasi Geografis</span>
+                <span class="text-[11px] text-slate-600 block mt-0.5">Tanda pembeda barang/jasa &amp; asal</span>
+              </button>
+
+              <button type="button" data-regime="desain-industri" class="regime-btn text-left p-3 border border-concrete-300 hover:border-blueprint-900 bg-concrete-50 rounded-[2px] transition">
+                <span class="text-[10px] font-display tracking-widest uppercase text-survey-600 block">KI-03 // UU 31/2000</span>
+                <span class="font-display font-bold text-sm text-blueprint-900 block">Desain Industri</span>
+                <span class="text-[11px] text-slate-600 block mt-0.5">Kreasi bentuk 3D/2D estetis produk</span>
+              </button>
+
+              <button type="button" data-regime="rahasia-dagang" class="regime-btn text-left p-3 border border-concrete-300 hover:border-blueprint-900 bg-concrete-50 rounded-[2px] transition">
+                <span class="text-[10px] font-display tracking-widest uppercase text-survey-600 block">KI-04 // UU 30/2000</span>
+                <span class="font-display font-bold text-sm text-blueprint-900 block">Rahasia Dagang</span>
+                <span class="text-[11px] text-slate-600 block mt-0.5">Informasi rahasia bernilai ekonomi</span>
+              </button>
+
+              <button type="button" data-regime="dtlst" class="regime-btn text-left p-3 border border-concrete-300 hover:border-blueprint-900 bg-concrete-50 rounded-[2px] transition">
+                <span class="text-[10px] font-display tracking-widest uppercase text-survey-600 block">KI-05 // UU 32/2000</span>
+                <span class="font-display font-bold text-sm text-blueprint-900 block">DTLST (Sirkuit Terpadu)</span>
+                <span class="text-[11px] text-slate-600 block mt-0.5">Peletakan 3D elemen semikonduktor</span>
+              </button>
+
+              <button type="button" data-regime="pvt" class="regime-btn text-left p-3 border border-concrete-300 hover:border-blueprint-900 bg-concrete-50 rounded-[2px] transition">
+                <span class="text-[10px] font-display tracking-widest uppercase text-survey-600 block">KI-06 // UU 29/2000</span>
+                <span class="font-display font-bold text-sm text-blueprint-900 block">Perlindungan Varietas Tanaman</span>
+                <span class="text-[11px] text-slate-600 block mt-0.5">Pemuliaan varietas tanaman baru</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Inspeksi Teknis Dinamis -->
+        <div id="regime-inspector" class="lg:col-span-6 bg-blueprint-900 text-white border-2 border-blueprint-900 p-6 sm:p-7 corner-ticks">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-concrete-400/30">
+            <div>
+              <span id="insp-code" class="text-xs font-display font-bold text-hazard-500 tracking-widest uppercase">KODE: HC-01 // PILAR HAK CIPTA</span>
+              <h3 id="insp-title" class="font-display text-2xl font-bold text-white mt-0.5">Hak Cipta &amp; Hak Terkait</h3>
+            </div>
+            <span id="insp-nature" class="px-2.5 py-1 bg-blueprint-800 border border-concrete-400/40 text-xs font-display font-semibold text-concrete-200 rounded-[2px]">
+              SIFAT: DEKLARATIF (OTOMATIS)
+            </span>
+          </div>
+
+          <div class="space-y-4 text-sm">
+            <div>
+              <span class="text-[11px] font-display uppercase tracking-wider text-concrete-400 block mb-1">01. DEFINISI YURIDIS</span>
+              <p id="insp-def" class="text-concrete-100 leading-relaxed">
+                Hak eksklusif pencipta yang timbul secara otomatis berdasarkan prinsip deklaratif setelah suatu ciptaan diwujudkan dalam bentuk nyata tanpa mengurangi pembatasan sesuai dengan ketentuan peraturan perundang-undangan.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div class="p-3 bg-blueprint-950/80 border border-concrete-400/25">
+                <span class="text-[10px] font-display uppercase tracking-wider text-hazard-500 block">MASA BERLAKU PERLINDUNGAN</span>
+                <span id="insp-duration" class="font-display font-bold text-white text-sm mt-1 block">Seumur hidup pencipta + 70 tahun setelah meninggal dunia (50 tahun untuk program komputer/badan hukum).</span>
+              </div>
+              <div class="p-3 bg-blueprint-950/80 border border-concrete-400/25">
+                <span class="text-[10px] font-display uppercase tracking-wider text-hazard-500 block">DASAR HUKUM INDONESIA</span>
+                <span id="insp-law" class="font-display font-bold text-white text-sm mt-1 block">UU No. 28 Tahun 2014 tentang Hak Cipta</span>
+              </div>
+            </div>
+
+            <div class="p-4 bg-blueprint-800/80 border-l-4 border-hazard-500">
+              <span class="text-[11px] font-display uppercase tracking-wider text-hazard-500 font-bold block mb-1">
+                APLIKASI DI BIDANG REKAYASA, KONSTRUKSI &amp; TEKNOLOGI
+              </span>
+              <p id="insp-example" class="text-concrete-100 text-xs sm:text-sm leading-relaxed">
+                Gambar kerja arsitektur (shop drawing), model 3D Building Information Modeling (BIM), perangkat lunak analisis struktur elemen hingga, buku panduan keselamatan kerja (K3), dan peta topografi survei.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODUL 02: KALKULATOR & SIMULASI MASA PERLINDUNGAN (GANTT TIMELINE)    -->
+    <!-- ===================================================================== -->
+    <section id="modul-02" class="scroll-mt-20">
+      <div class="border-2 border-blueprint-900 bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2 bg-blueprint-900 text-white text-xs font-display">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-hazard-500 text-blueprint-950 font-bold rounded-[2px]">MODUL 02</span>
+            <span class="tracking-wider uppercase">GRID B-2 // ANALISIS DURASI &amp; JADWAL PERLINDUNGAN</span>
+          </div>
+          <span class="text-concrete-400">SIMULATOR PERHITUNGAN TAHUN BERAKHIR</span>
+        </div>
+
+        <div class="p-5 sm:p-6 border-b border-concrete-300">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-blueprint-900 tracking-tight">
+            Kalkulator Masa Perlindungan &amp; Gantt-Chart Komparasi
+          </h2>
+          <p class="text-sm text-slate-600 mt-1 max-w-3xl">
+            Setiap jenis Kekayaan Intelektual memiliki batas waktu perlindungan hukum yang presisi sebelum masuk ke domain publik (<em>public domain</em>) atau memerlukan perpanjangan. Simulasikan tahun pengajuan Anda di bawah ini.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Panel Input Kalkulator -->
+          <div class="lg:col-span-5 p-5 sm:p-6 bg-concrete-100 border-b lg:border-b-0 lg:border-r border-concrete-300 space-y-5">
+            <div>
+              <label for="calc-type" class="block text-xs font-display font-bold uppercase tracking-wider text-blueprint-900 mb-2">
+                1. PILIH REZIM KEKAYAAN INTELEKTUAL
+              </label>
+              <select id="calc-type" class="w-full p-3 bg-white border-2 border-blueprint-900 rounded-[2px] font-display text-sm font-semibold text-blueprint-900 focus:outline-none focus:border-survey-500">
+                <option value="paten-biasa">Paten Biasa (20 Tahun sejak tanggal penerimaan)</option>
+                <option value="paten-sederhana">Paten Sederhana (10 Tahun sejak tanggal penerimaan)</option>
+                <option value="merek">Merek Terdaftar (10 Tahun - Dapat Diperpanjang)</option>
+                <option value="desain-industri">Desain Industri (10 Tahun sejak tanggal penerimaan)</option>
+                <option value="hak-cipta-soft">Hak Cipta: Program Komputer / Badan Hukum (50 Tahun)</option>
+                <option value="hak-cipta-umum">Hak Cipta: Karya Individu (Seumur Hidup + 70 Tahun)</option>
+                <option value="dtlst">Desain Tata Letak Sirkuit Terpadu / DTLST (10 Tahun)</option>
+                <option value="pvt-semusim">PVT Tanaman Semusim (20 Tahun)</option>
+                <option value="pvt-tahunan">PVT Tanaman Tahunan (25 Tahun)</option>
+                <option value="rahasia-dagang">Rahasia Dagang (Selama Kerahasiaan Terjaga)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="calc-year" class="block text-xs font-display font-bold uppercase tracking-wider text-blueprint-900 mb-2">
+                2. TAHUN PENGAJUAN / PUBLIKASI PERTAMA
+              </label>
+              <div class="flex items-center gap-3">
+                <input id="calc-year" type="number" min="1980" max="2060" value="2026" class="w-36 p-3 bg-white border-2 border-blueprint-900 rounded-[2px] font-display text-lg font-bold text-blueprint-900 tabular-nums focus:outline-none focus:border-survey-500" />
+                <div class="flex gap-1.5">
+                  <button type="button" data-year-preset="2020" class="year-preset-btn px-2.5 py-2 text-xs font-display font-bold border border-blueprint-900 bg-white hover:bg-blueprint-900 hover:text-white rounded-[2px] transition tabular-nums">2020</button>
+                  <button type="button" data-year-preset="2026" class="year-preset-btn px-2.5 py-2 text-xs font-display font-bold border border-blueprint-900 bg-blueprint-900 text-white rounded-[2px] transition tabular-nums">2026</button>
+                  <button type="button" data-year-preset="2030" class="year-preset-btn px-2.5 py-2 text-xs font-display font-bold border border-blueprint-900 bg-white hover:bg-blueprint-900 hover:text-white rounded-[2px] transition tabular-nums">2030</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kotak Hasil Kalkulasi -->
+            <div class="p-4 bg-blueprint-900 text-white border-l-4 border-hazard-500 space-y-3">
+              <div class="flex items-center justify-between border-b border-concrete-400/25 pb-2">
+                <span class="text-xs font-display text-concrete-400 uppercase">ESTIMASI BERAKHIR PERLINDUNGAN</span>
+                <span id="calc-result-year" class="font-display text-2xl font-bold text-hazard-500 tabular-nums">2046</span>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-concrete-300">Durasi Perlindungan:</span>
+                <span id="calc-result-duration" class="font-display font-bold text-white tabular-nums">20 Tahun</span>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-concrete-300">Opsi Perpanjangan:</span>
+                <span id="calc-result-renew" class="font-display font-bold text-survey-500">TIDAK DAPAT DIPERPANJANG</span>
+              </div>
+              <p id="calc-result-note" class="text-xs text-concrete-200 pt-2 border-t border-concrete-400/20 leading-relaxed">
+                Setelah tahun 2046, invensi paten menjadi milik umum (public domain) dan dapat diproduksi oleh siapa saja tanpa royalti, dengan kewajiban pemeliharaan tahunan (annuity) selama masa aktif.
+              </p>
+            </div>
+          </div>
+
+          <!-- Diagram Batang Horizontal ala Gantt-Chart Jadwal Proyek -->
+          <div class="lg:col-span-7 p-5 sm:p-6 bg-white flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-concrete-300">
+                <span class="text-xs font-display font-bold uppercase tracking-wider text-blueprint-900">
+                  PERBANDINGAN HORIZONTAL DURASI PERLINDUNGAN (SKALA TAHUN)
+                </span>
+                <span class="text-[11px] font-display text-slate-500 tabular-nums">AXIS: 0 THN — 70+ THN</span>
+              </div>
+
+              <div id="gantt-container" class="space-y-3.5 text-xs">
+                <!-- Di-render secara dinamis lewat JS -->
+              </div>
+            </div>
+
+            <div class="mt-6 pt-3 border-t border-concrete-300 flex flex-wrap items-center gap-4 text-[11px] font-display text-slate-600">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 bg-blueprint-900 inline-block"></span>
+                <span>Durasi Tetap (Non-Renewable)</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 bg-hazard-500 inline-block"></span>
+                <span>Dapat Diperpanjang / Tak Terbatas (Syarat Terpenuhi)</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 bg-survey-500 inline-block"></span>
+                <span>Item Terpilih pada Simulator</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODUL 03: ALUR KONSTRUKSI PERLINDUNGAN HKI (DJKI WORKFLOW)            -->
+    <!-- ===================================================================== -->
+    <section id="modul-03" class="scroll-mt-20">
+      <div class="border-2 border-blueprint-900 bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2 bg-blueprint-900 text-white text-xs font-display">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-hazard-500 text-blueprint-950 font-bold rounded-[2px]">MODUL 03</span>
+            <span class="tracking-wider uppercase">GRID C-3 // PROSEDUR OPERASIONAL STANDAR (SOP) DJKI</span>
+          </div>
+          <span class="text-concrete-400">TAHAP 01 HINGGA TAHAP 06</span>
+        </div>
+
+        <div class="p-5 sm:p-6 border-b border-concrete-300">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-blueprint-900 tracking-tight">
+            Alur Konstruksi Pendaftaran HKI (DJKI Kemenkum RI)
+          </h2>
+          <p class="text-sm text-slate-600 mt-1 max-w-3xl">
+            Seperti tahapan konstruksi dari survei lahan hingga serah terima proyek, pendaftaran Kekayaan Intelektual (khususnya Paten, Merek, dan Desain Industri) melalui gerbang pemeriksaan berlapis. Klik setiap tahapan untuk melihat <em>Quality Control Checklist</em>.
+          </p>
+        </div>
+
+        <!-- Stepper Horizontal 6 Tahap -->
+        <div class="p-5 sm:p-6">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-6" id="workflow-steps">
+            <button type="button" data-step="0" class="step-btn text-left p-3 border-2 border-blueprint-900 bg-blueprint-900 text-white rounded-[2px] transition">
+              <span class="font-display text-[11px] text-hazard-500 font-bold block tabular-nums">TAHAP 01</span>
+              <span class="font-display font-bold text-xs sm:text-sm block mt-0.5">Penelusuran (Prior Art)</span>
+            </button>
+            <button type="button" data-step="1" class="step-btn text-left p-3 border border-concrete-300 bg-concrete-50 hover:border-blueprint-900 text-blueprint-900 rounded-[2px] transition">
+              <span class="font-display text-[11px] text-survey-600 font-bold block tabular-nums">TAHAP 02</span>
+              <span class="font-display font-bold text-xs sm:text-sm block mt-0.5">Pengajuan Permohonan</span>
+            </button>
+            <button type="button" data-step="2" class="step-btn text-left p-3 border border-concrete-300 bg-concrete-50 hover:border-blueprint-900 text-blueprint-900 rounded-[2px] transition">
+              <span class="font-display text-[11px] text-survey-600 font-bold block tabular-nums">TAHAP 03</span>
+              <span class="font-display font-bold text-xs sm:text-sm block mt-0.5">Pemeriksaan Formalitas</span>
+            </button>
+            <button type="button" data-step="3" class="step-btn text-left p-3 border border-concrete-300 bg-concrete-50 hover:border-blueprint-900 text-blueprint-900 rounded-[2px] transition">
+              <span class="font-display text-[11px] text-survey-600 font-bold block tabular-nums">TAHAP 04</span>
+              <span class="font-display font-bold text-xs sm:text-sm block mt-0.5">Pengumuman (Publikasi)</span>
+            </button>
+            <button type="button" data-step="4" class="step-btn text-left p-3 border border-concrete-300 bg-concrete-50 hover:border-blueprint-900 text-blueprint-900 rounded-[2px] transition">
+              <span class="font-display text-[11px] text-survey-600 font-bold block tabular-nums">TAHAP 05</span>
+              <span class="font-display font-bold text-xs sm:text-sm block mt-0.5">Pemeriksaan Substantif</span>
+            </button>
+            <button type="button" data-step="5" class="step-btn text-left p-3 border border-concrete-300 bg-concrete-50 hover:border-blueprint-900 text-blueprint-900 rounded-[2px] transition">
+              <span class="font-display text-[11px] text-survey-600 font-bold block tabular-nums">TAHAP 06</span>
+              <span class="font-display font-bold text-xs sm:text-sm block mt-0.5">Sertifikasi &amp; Pemeliharaan</span>
+            </button>
+          </div>
+
+          <!-- Detail Tahapan Terpilih -->
+          <div class="border-2 border-blueprint-900 bg-concrete-50 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-7 space-y-3">
+              <div class="flex items-center gap-2">
+                <span id="wf-badge" class="px-2.5 py-0.5 bg-blueprint-900 text-hazard-500 font-display font-bold text-xs rounded-[2px]">TAHAP 01 // SURVEI AWAL</span>
+                <span id="wf-est" class="text-xs font-display text-slate-500 font-semibold">ESTIMASI: 1–2 MINGGU PRA-PENGAJUAN</span>
+              </div>
+              <h3 id="wf-title" class="font-display text-xl sm:text-2xl font-bold text-blueprint-900">
+                Penelusuran Pangkalan Data (Prior Art &amp; Clearance Search)
+              </h3>
+              <p id="wf-desc" class="text-sm text-slate-700 leading-relaxed">
+                Sebelum mengajukan permohonan, pemohon wajib melakukan penelusuran pada Pangkalan Data Kekayaan Intelektual (PDKI) Indonesia maupun basis data global (WIPO Patentscope / Global Brand Database). Tujuannya adalah memastikan invensi memiliki kebaruan (novelty) atau merek tidak memiliki persamaan pada pokoknya dengan merek terdaftar lain.
+              </p>
+              <div class="p-3.5 bg-white border border-concrete-300">
+                <span class="text-[11px] font-display font-bold uppercase tracking-wider text-survey-600 block mb-1">
+                  MITIGASI RISIKO PENOLAKAN (QUALITY CONTROL)
+                </span>
+                <p id="wf-risk" class="text-xs text-slate-700 leading-relaxed">
+                  Jangan memublikasikan invensi paten dalam jurnal ilmiah, pameran konstruksi, atau brosur komersial sebelum tanggal penerimaan (filing date) diperoleh, karena publikasi mandiri dapat menggugurkan syarat kebaruan (kecuali dalam masa tenggang/grace period tertentu sesuai UU).
+                </p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white border border-blueprint-900 p-4">
+              <span class="text-xs font-display font-bold uppercase tracking-wider text-blueprint-900 pb-2 mb-3 border-b border-concrete-300 block">
+                CHECKLIST DOKUMEN &amp; PARAMETER TEKNIS
+              </span>
+              <ul id="wf-checklist" class="space-y-2.5 text-xs text-slate-700">
+                <!-- Diisi dinamis lewat JS -->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODUL 04: STUDI KASUS & KUIS DIAGNOSTIK CEPAT (CASE CHECKER)          -->
+    <!-- ===================================================================== -->
+    <section id="modul-04" class="scroll-mt-20">
+      <div class="border-2 border-blueprint-900 bg-blueprint-900 text-white">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2 bg-blueprint-950 border-b border-concrete-400/30 text-xs font-display">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-hazard-500 text-blueprint-950 font-bold rounded-[2px]">MODUL 04</span>
+            <span class="tracking-wider uppercase">GRID D-4 // UJI DIAGNOSTIK STUDI KASUS REKAYASA</span>
+          </div>
+          <span id="case-counter" class="text-hazard-500 font-bold tabular-nums">KASUS 01 / 03</span>
+        </div>
+
+        <div class="p-5 sm:p-7">
+          <div class="max-w-3xl mb-6">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Diagnostik Perlindungan Aset Proyek
+            </h2>
+            <p class="text-sm text-concrete-300 mt-1">
+              Analisis skenario rekayasa dan bisnis berikut, lalu tentukan rezim perlindungan HKI yang paling tepat untuk mengamankan aset tersebut.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Skenario & Pilihan -->
+            <div class="lg:col-span-7 bg-blueprint-950 border border-concrete-400/40 p-5 sm:p-6 space-y-5">
+              <div class="flex items-center justify-between">
+                <span id="case-tag" class="text-[11px] font-display font-bold tracking-widest uppercase text-hazard-500">
+                  SKENARIO #01 // INOVASI METODE KONSTRUKSI
+                </span>
+                <div class="flex gap-1.5">
+                  <button type="button" data-case="0" class="case-nav-btn px-2.5 py-1 text-xs font-display font-bold bg-hazard-500 text-blueprint-950 rounded-[2px]">01</button>
+                  <button type="button" data-case="1" class="case-nav-btn px-2.5 py-1 text-xs font-display font-bold bg-blueprint-800 text-white border border-concrete-400/40 rounded-[2px]">02</button>
+                  <button type="button" data-case="2" class="case-nav-btn px-2.5 py-1 text-xs font-display font-bold bg-blueprint-800 text-white border border-concrete-400/40 rounded-[2px]">03</button>
+                </div>
+              </div>
+
+              <p id="case-question" class="text-sm sm:text-base text-white leading-relaxed font-medium">
+                Seorang insinyur sipil merancang sistem sambungan bekisting (formwork) modular berbahan komposit yang memiliki mekanisme penguncian cepat baru sehingga memangkas waktu pengecoran kolom hingga 40%. Perlindungan utama apa yang harus diajukan untuk melindungi fungsi teknis mekanisme penguncian tersebut?
+              </p>
+
+              <div id="case-options" class="space-y-2.5">
+                <!-- Tombol opsi dirender oleh JS -->
+              </div>
+            </div>
+
+            <!-- Panel Hasil Evaluasi -->
+            <div class="lg:col-span-5 bg-blueprint-800/90 border border-concrete-400/40 p-5 sm:p-6 min-h-[250px] flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-display font-bold tracking-wider uppercase text-concrete-400 block pb-2 mb-3 border-b border-concrete-400/25">
+                  HASIL EVALUASI TEKNIS &amp; HUKUM
+                </span>
+                <div id="case-feedback">
+                  <p class="text-sm text-concrete-300 leading-relaxed">
+                    Pilih salah satu opsi di panel kiri untuk memverifikasi ketepatan strategi perlindungan hukum berdasarkan regulasi HKI Indonesia.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-4 mt-4 border-t border-concrete-400/25 flex items-center justify-between text-xs font-display">
+                <span class="text-concrete-400">STANDAR VERIFIKASI: DJKI / WIPO</span>
+                <button type="button" id="next-case-btn" class="text-hazard-500 hover:underline font-bold">
+                  KASUS BERIKUTNYA &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODUL 05: PUSTAKA REFERENSI & DASAR HUKUM (VERIFIED REFERENCES)       -->
+    <!-- ===================================================================== -->
+    <section id="modul-05" class="scroll-mt-20">
+      <div class="border-2 border-blueprint-900 bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2 bg-blueprint-900 text-white text-xs font-display">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-hazard-500 text-blueprint-950 font-bold rounded-[2px]">MODUL 05</span>
+            <span class="tracking-wider uppercase">GRID E-5 // PUSTAKA REGULASI &amp; REFERENSI RESMI</span>
+          </div>
+          <span class="text-concrete-400">VERIFIED LEGAL &amp; INSTITUTIONAL SOURCES</span>
+        </div>
+
+        <div class="p-5 sm:p-6 border-b border-concrete-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-blueprint-900 tracking-tight">
+              Dasar Hukum &amp; Sumber Referensi Resmi
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Seluruh spesifikasi dan parameter dalam dokumen ini merujuk pada peraturan perundang-undangan Republik Indonesia serta konvensi internasional yang berlaku.
+            </p>
+          </div>
+          <div class="flex gap-1.5 shrink-0" id="ref-filter-group">
+            <button type="button" data-ref-filter="all" class="ref-filter-btn px-3 py-1.5 text-xs font-display font-bold bg-blueprint-900 text-white rounded-[2px]">SEMUA (9)</button>
+            <button type="button" data-ref-filter="nasional" class="ref-filter-btn px-3 py-1.5 text-xs font-display font-bold bg-concrete-100 text-blueprint-900 border border-concrete-300 rounded-[2px]">UU NASIONAL (7)</button>
+            <button type="button" data-ref-filter="institusi" class="ref-filter-btn px-3 py-1.5 text-xs font-display font-bold bg-concrete-100 text-blueprint-900 border border-concrete-300 rounded-[2px]">LEMBAGA &amp; GLOBAL (2)</button>
+          </div>
+        </div>
+
+        <!-- Tabel Spesifikasi Referensi -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-concrete-100 border-b-2 border-blueprint-900 font-display text-xs uppercase text-blueprint-900">
+                <th class="p-3.5 border-r border-concrete-300 w-32">Kode Dokumen</th>
+                <th class="p-3.5 border-r border-concrete-300">Judul Regulasi / Sumber Rujukan</th>
+                <th class="p-3.5 border-r border-concrete-300 w-56">Lembaga / Yurisdiksi</th>
+                <th class="p-3.5 w-36">Tautan Rujukan</th>
+              </tr>
+            </thead>
+            <tbody id="references-tbody" class="divide-y divide-concrete-300">
+              <!-- Diisi oleh JS agar dapat difilter -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER TITLE BLOCK -->
+  <footer class="bg-blueprint-950 text-concrete-300 border-t-4 border-hazard-500 mt-16">
+    <div class="hatch-hazard h-2 w-full"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center border border-concrete-400/30 p-5 bg-blueprint-900/60">
+        <div class="md:col-span-8 space-y-1.5">
+          <div class="text-xs font-display font-bold text-hazard-500 tracking-widest uppercase">
+            LEMBAR PENUTUP // DOKUMEN EDUKASI KEKAYAAN INTELEKTUAL
+          </div>
+          <p class="text-xs sm:text-sm text-concrete-200 leading-relaxed">
+            Disusun sebagai paparan teknis interaktif mengenai sistem perlindungan Hak Kekayaan Intelektual di Indonesia. Untuk pengajuan permohonan resmi dan konsultasi hukum spesifik, rujuk langsung portal resmi <strong>Direktorat Jenderal Kekayaan Intelektual (DJKI)</strong>.
+          </p>
+        </div>
+        <div class="md:col-span-4 md:text-right font-display text-xs space-y-1 border-t md:border-t-0 md:border-l border-concrete-400/30 pt-4 md:pt-0 md:pl-5 tabular-nums">
+          <div class="text-white font-bold">ELANG PRAMUDYA ANANTA</div>
+          <div class="text-hazard-500 font-bold">25040100008</div>
+          <div class="text-concrete-400">NO. GAMBAR: HKI-ID-2026-FINAL</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT INTERAKTIF -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // =========================================================================
+      // 1. PROGRESS BAR SCROLL & ELEVASI
+      // =========================================================================
+      const progressBar = document.getElementById('scroll-progress-bar');
+      const percentLabel = document.getElementById('scroll-percent-label');
+
+      const updateScrollProgress = () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+        if (progressBar) progressBar.style.width = `${pct}%`;
+        if (percentLabel) percentLabel.textContent = `${String(pct).padStart(3, '0')}%`;
+      };
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      // =========================================================================
+      // 2. DATA & INTERAKSI MODUL 01: TAKSONOMI HKI
+      // =========================================================================
+      const regimeSpecs = {
+        'hak-cipta': {
+          code: 'KODE: HC-01 // PILAR HAK CIPTA',
+          title: 'Hak Cipta & Hak Terkait',
+          nature: 'SIFAT: DEKLARATIF (OTOMATIS)',
+          def: 'Hak eksklusif pencipta yang timbul secara otomatis berdasarkan prinsip deklaratif setelah suatu ciptaan diwujudkan dalam bentuk nyata tanpa mengurangi pembatasan sesuai ketentuan peraturan perundang-undangan. Meliputi Hak Moral dan Hak Ekonomi.',
+          duration: 'Seumur hidup pencipta + 70 tahun setelah meninggal dunia (50 tahun sejak pengumuman untuk program komputer, karya fotografi, & badan hukum).',
+          law: 'UU No. 28 Tahun 2014 tentang Hak Cipta',
+          example: 'Gambar kerja arsitektur (shop drawing), model 3D Building Information Modeling (BIM), kode sumber perangkat lunak analisis struktur, buku pedoman K3 konstruksi, dan peta survei topografi.'
+        },
+        'paten': {
+          code: 'KODE: KI-01 // PILAR KEKAYAAN INDUSTRI',
+          title: 'Paten & Paten Sederhana',
+          nature: 'SIFAT: KONSTITUTIF (WAJIB DAFTAR)',
+          def: 'Hak eksklusif yang diberikan oleh negara kepada inventor atas hasil invensinya di bidang teknologi untuk jangka waktu tertentu melaksanakan sendiri invensi tersebut atau memberikan persetujuan kepada pihak lain. Paten mensyaratkan kebaruan (novelty), langkah inventif, dan dapat diterapkan dalam industri.',
+          duration: 'Paten Biasa: 20 tahun sejak tanggal penerimaan (tidak dapat diperpanjang). Paten Sederhana: 10 tahun sejak tanggal penerimaan (tidak dapat diperpanjang).',
+          law: 'UU No. 13 Tahun 2016 tentang Paten jo. UU No. 6 Tahun 2023 & UU No. 65 Tahun 2024',
+          example: 'Formula beton geopolimer ramah lingkungan baru, alat uji kepadatan tanah otomatis berbasis sensor IoT, serta sistem peredam seismik (base isolator) struktur jembatan.'
+        },
+        'merek': {
+          code: 'KODE: KI-02 // PILAR KEKAYAAN INDUSTRI',
+          title: 'Merek & Indikasi Geografis',
+          nature: 'SIFAT: KONSTITUTIF (FIRST-TO-FILE)',
+          def: 'Merek adalah tanda yang dapat ditampilkan secara grafis berupa gambar, logo, nama, kata, huruf, angka, susunan warna, bentuk 3D, suara, atau hologram untuk membedakan barang/jasa. Indikasi Geografis melindungi tanda yang menunjukkan daerah asal suatu barang karena faktor lingkungan geografis.',
+          duration: '10 tahun sejak tanggal penerimaan dan dapat diperpanjang berkali-kali untuk jangka waktu yang sama (10 tahun setiap perpanjangan).',
+          law: 'UU No. 20 Tahun 2016 tentang Merek dan Indikasi Geografis',
+          example: 'Nama dan logo perusahaan kontraktor EPC, merek produk semen instan/baja ringan, serta Indikasi Geografis seperti "Batu Alam Tulungagung" atau "Kayu Ulin Kalimantan".'
+        },
+        'desain-industri': {
+          code: 'KODE: KI-03 // PILAR KEKAYAAN INDUSTRI',
+          title: 'Desain Industri',
+          nature: 'SIFAT: KONSTITUTIF (WAJIB DAFTAR)',
+          def: 'Suatu kreasi tentang bentuk, konfigurasi, atau komposisi garis atau warna, atau gabungan daripadanya yang berbentuk tiga dimensi atau dua dimensi yang memberikan kesan estetis dan dapat diwujudkan dalam pola 3D atau 2D serta dipakai untuk menghasilkan suatu produk atau komoditas industri.',
+          duration: '10 tahun terhitung sejak tanggal penerimaan dan tidak dapat diperpanjang.',
+          law: 'UU No. 31 Tahun 2000 tentang Desain Industri',
+          example: 'Bentuk estetis paving block interlocking, profil tampilan luar lampu penerangan jalan umum (PJU), desain ergonomis helm keselamatan proyek, dan motif panel fasad pracetak.'
+        },
+        'rahasia-dagang': {
+          code: 'KODE: KI-04 // PILAR KEKAYAAN INDUSTRI',
+          title: 'Rahasia Dagang (Trade Secret)',
+          nature: 'SIFAT: KERAHASIAAN AKTIF (TANPA PUBLIKASI)',
+          def: 'Informasi yang tidak diketahui oleh umum di bidang teknologi dan/atau bisnis, mempunyai nilai ekonomi karena berguna dalam kegiatan usaha, dan dijaga kerahasiaannya oleh pemilik Rahasia Dagang melalui upaya pengamanan yang patut (NDA, pembatasan akses).',
+          duration: 'Tidak terbatas waktu, selama informasi tersebut tetap dijaga kerahasiaannya dan tidak bocor ke publik secara sah.',
+          law: 'UU No. 30 Tahun 2000 tentang Rahasia Dagang',
+          example: 'Komposisi aditif kimia rahasia campuran beton cepat kering (mix design internal), algoritma estimasi biaya tender (RAB) proprietary, serta daftar pemasok material khusus.'
+        },
+        'dtlst': {
+          code: 'KODE: KI-05 // PILAR KEKAYAAN INDUSTRI',
+          title: 'Desain Tata Letak Sirkuit Terpadu (DTLST)',
+          nature: 'SIFAT: KONSTITUTIF (WAJIB DAFTAR)',
+          def: 'Kreasi berupa rancangan peletakan tiga dimensi dari berbagai elemen, sekurang-kurangnya satu dari elemen tersebut adalah elemen aktif, serta sebagian atau semua interkoneksi dalam suatu sirkuit terpadu (IC/chip) dan peletakan 3D tersebut dimaksudkan untuk persiapan pembuatan sirkuit terpadu.',
+          duration: '10 tahun sejak pertama kali dieksploitasi secara komersial di mana pun atau sejak tanggal penerimaan (maksimal 2 tahun setelah eksploitasi komersial pertama).',
+          law: 'UU No. 32 Tahun 2000 tentang Desain Tata Letak Sirkuit Terpadu',
+          example: 'Topografi tata letak chip mikrokontroler khusus pada perangkat pemantau getaran struktural jembatan (Structural Health Monitoring System) dan total station digital.'
+        },
+        'pvt': {
+          code: 'KODE: KI-06 // PILAR KEKAYAAN INDUSTRI',
+          title: 'Perlindungan Varietas Tanaman (PVT)',
+          nature: 'SIFAT: KONSTITUTIF (KEMENTAN RI)',
+          def: 'Perlindungan khusus yang diberikan negara kepada pemulia tanaman atas varietas tanaman yang dihasilkan melalui kegiatan pemuliaan tanaman yang memenuhi syarat Baru, Unik, Seragam, dan Stabil (BUSS) serta diberi nama.',
+          duration: '20 tahun untuk tanaman semusim dan 25 tahun untuk tanaman tahunan sejak tanggal pemberian hak PVT.',
+          law: 'UU No. 29 Tahun 2000 tentang Perlindungan Varietas Tanaman',
+          example: 'Varietas rumput vetiver unggul hasil pemuliaan khusus untuk stabilisasi lereng jalan tol dan pengendalian erosi tanggul bendungan.'
+        }
+      };
+
+      const regimeButtons = document.querySelectorAll('.regime-btn');
+      const inspCode = document.getElementById('insp-code');
+      const inspTitle = document.getElementById('insp-title');
+      const inspNature = document.getElementById('insp-nature');
+      const inspDef = document.getElementById('insp-def');
+      const inspDuration = document.getElementById('insp-duration');
+      const inspLaw = document.getElementById('insp-law');
+      const inspExample = document.getElementById('insp-example');
+
+      regimeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-regime');
+          const data = regimeSpecs[key];
+          if (!data) return;
+
+          // Reset tampilan semua tombol
+          regimeButtons.forEach((b) => {
+            b.classList.remove('bg-blueprint-900', 'text-white', 'border-2', 'border-blueprint-900');
+            b.classList.add('bg-concrete-50', 'text-blueprint-900', 'border', 'border-concrete-300');
+            const titleEl = b.querySelector('span:nth-child(2)');
+            const subEl = b.querySelector('span:nth-child(3)');
+            if (titleEl) titleEl.classList.add('text-blueprint-900');
+            if (subEl) {
+              subEl.classList.remove('text-concrete-300');
+              subEl.classList.add('text-slate-600');
+            }
+          });
+
+          // Aktifkan tombol terpilih
+          btn.classList.remove('bg-concrete-50', 'text-blueprint-900', 'border', 'border-concrete-300');
+          btn.classList.add('bg-blueprint-900', 'text-white', 'border-2', 'border-blueprint-900');
+          const activeTitle = btn.querySelector('span:nth-child(2)');
+          const activeSub = btn.querySelector('span:nth-child(3)');
+          if (activeTitle) activeTitle.classList.remove('text-blueprint-900');
+          if (activeSub) {
+            activeSub.classList.remove('text-slate-600');
+            activeSub.classList.add('text-concrete-300');
+          }
+
+          // Update panel inspeksi
+          inspCode.textContent = data.code;
+          inspTitle.textContent = data.title;
+          inspNature.textContent = data.nature;
+          inspDef.textContent = data.def;
+          inspDuration.textContent = data.duration;
+          inspLaw.textContent = data.law;
+          inspExample.textContent = data.example;
+        });
+      });
+
+      // =========================================================================
+      // 3. DATA & INTERAKSI MODUL 02: KALKULATOR & GANTT TIMELINE
+      // =========================================================================
+      const durationConfigs = {
+        'paten-biasa': {
+          label: 'Paten Biasa',
+          years: 20,
+          renewable: false,
+          renewText: 'TIDAK DAPAT DIPERPANJANG',
+          note: 'Berlaku 20 tahun sejak tanggal penerimaan (filing date). Pemegang paten wajib membayar biaya tahunan (annuity); jika tidak dibayar selama batas waktu ketentuan, paten dinyatakan batal demi hukum.'
+        },
+        'paten-sederhana': {
+          label: 'Paten Sederhana',
+          years: 10,
+          renewable: false,
+          renewText: 'TIDAK DAPAT DIPERPANJANG',
+          note: 'Berlaku 10 tahun sejak tanggal penerimaan. Diberikan untuk invensi baru atau pengembangan produk/proses yang sudah ada dan memiliki kegunaan praktis.'
+        },
+        'merek': {
+          label: 'Merek Terdaftar',
+          years: 10,
+          renewable: true,
+          renewText: 'DAPAT DIPERPANJANG (PER 10 THN)',
+          note: 'Berlaku 10 tahun sejak tanggal penerimaan dan dapat diperpanjang tanpa batas selama merek tetap digunakan dalam perdagangan barang/jasa.'
+        },
+        'desain-industri': {
+          label: 'Desain Industri',
+          years: 10,
+          renewable: false,
+          renewText: 'TIDAK DAPAT DIPERPANJANG',
+          note: 'Berlaku 10 tahun sejak tanggal penerimaan. Setelah berakhir, konfigurasi estetis produk masuk ke domain publik.'
+        },
+        'hak-cipta-soft': {
+          label: 'Hak Cipta (Program Komputer / Badan Hukum)',
+          years: 50,
+          renewable: false,
+          renewText: 'TIDAK DAPAT DIPERPANJANG',
+          note: 'Berlaku 50 tahun sejak pertama kali dilakukan pengumuman (publikasi) untuk program komputer, karya sinematografi, fotografi, dan ciptaan yang dimiliki badan hukum.'
+        },
+        'hak-cipta-umum': {
+          label: 'Hak Cipta (Karya Individu)',
+          years: 70,
+          isLifePlus: true,
+          renewable: false,
+          renewText: 'SEUMUR HIDUP + 70 TAHUN',
+          note: 'Berlaku selama hidup pencipta dan terus berlangsung selama 70 tahun setelah pencipta meninggal dunia (dihitung mulai 1 Januari tahun berikutnya).'
+        },
+        'dtlst': {
+          label: 'DTLST (Sirkuit Terpadu)',
+          years: 10,
+          renewable: false,
+          renewText: 'TIDAK DAPAT DIPERPANJANG',
+          note: 'Berlaku 10 tahun sejak pertama kali dieksploitasi secara komersial atau sejak tanggal penerimaan permohonan.'
+        },
+        'pvt-semusim': {
+          label: 'PVT Tanaman Semusim',
+          years: 20,
+          renewable: false,
+          renewText: 'TIDAK DAPAT DIPERPANJANG',
+          note: 'Berlaku 20 tahun sejak tanggal pemberian hak perlindungan varietas tanaman semusim.'
+        },
+        'pvt-tahunan': {
+          label: 'PVT Tanaman Tahunan',
+          years: 25,
+          renewable: false,
+          renewText: 'TIDAK DAPAT DIPERPANJANG',
+          note: 'Berlaku 25 tahun sejak tanggal pemberian hak perlindungan varietas tanaman tahunan (pohon/tanaman keras).'
+        },
+        'rahasia-dagang': {
+          label: 'Rahasia Dagang',
+          years: 70,
+          isUnlimited: true,
+          renewable: true,
+          renewText: 'TAK TERBATAS (SELAMA RAHASIA)',
+          note: 'Tidak memiliki batas tahun kedaluwarsa selama pemiliknya melakukan upaya wajar menjaga kerahasiaan informasi tersebut dari publik.'
+        }
+      };
+
+      const ganttItems = [
+        { key: 'paten-sederhana', name: 'Paten Sederhana / Desain Industri / DTLST', years: 10, display: '10 Tahun', renewable: false },
+        { key: 'merek', name: 'Merek Terdaftar (Per Siklus)', years: 10, display: '10 Thn (+Perpanjangan)', renewable: true },
+        { key: 'paten-biasa', name: 'Paten Biasa / PVT Semusim', years: 20, display: '20 Tahun', renewable: false },
+        { key: 'pvt-tahunan', name: 'PVT Tanaman Tahunan', years: 25, display: '25 Tahun', renewable: false },
+        { key: 'hak-cipta-soft', name: 'Hak Cipta (Software / Badan Hukum)', years: 50, display: '50 Tahun', renewable: false },
+        { key: 'hak-cipta-umum', name: 'Hak Cipta (Individu: Hidup + 70 Thn)', years: 70, display: 'Hidup + 70 Thn', renewable: false },
+        { key: 'rahasia-dagang', name: 'Rahasia Dagang (Selama Terjaga)', years: 70, display: 'Tak Terbatas (∞)', renewable: true }
+      ];
+
+      const calcTypeEl = document.getElementById('calc-type');
+      const calcYearEl = document.getElementById('calc-year');
+      const calcResultYear = document.getElementById('calc-result-year');
+      const calcResultDuration = document.getElementById('calc-result-duration');
+      const calcResultRenew = document.getElementById('calc-result-renew');
+      const calcResultNote = document.getElementById('calc-result-note');
+      const ganttContainer = document.getElementById('gantt-container');
+
+      const renderCalculatorAndGantt = () => {
+        const selectedKey = calcTypeEl.value;
+        const cfg = durationConfigs[selectedKey];
+        let startYear = parseInt(calcYearEl.value, 10);
+        if (isNaN(startYear) || startYear < 1900) startYear = 2026;
+
+        if (cfg.isUnlimited) {
+          calcResultYear.textContent = '∞ (SELAMA TERJAGA)';
+          calcResultDuration.textContent = 'Tidak Terbatas';
+        } else if (cfg.isLifePlus) {
+          calcResultYear.textContent = `Wafat + 70 Thn (≥ ${startYear + 70})`;
+          calcResultDuration.textContent = 'Seumur Hidup + 70 Tahun';
+        } else {
+          calcResultYear.textContent = `${startYear + cfg.years}`;
+          calcResultDuration.textContent = `${cfg.years} Tahun (s.d. ${startYear + cfg.years})`;
+        }
+
+        calcResultRenew.textContent = cfg.renewText;
+        calcResultRenew.className = cfg.renewable
+          ? 'font-display font-bold text-hazard-500'
+          : 'font-display font-bold text-survey-500';
+        calcResultNote.textContent = cfg.note;
+
+        // Render Gantt Chart
+        ganttContainer.innerHTML = '';
+        ganttItems.forEach((item) => {
+          const widthPct = Math.round((item.years / 70) * 100);
+          const isSelected = item.key === selectedKey || (selectedKey === 'pvt-semusim' && item.key === 'paten-biasa') || (selectedKey === 'desain-industri' && item.key === 'paten-sederhana') || (selectedKey === 'dtlst' && item.key === 'paten-sederhana');
+          const barColor = isSelected
+            ? 'bg-survey-500'
+            : item.renewable
+              ? 'bg-hazard-500'
+              : 'bg-blueprint-900';
+
+          const row = document.createElement('div');
+          row.className = 'space-y-1';
+          row.innerHTML = `
+            <div class="flex justify-between items-center font-display">
+              <span class="${isSelected ? 'font-bold text-survey-600' : 'font-semibold text-blueprint-900'}">${item.name}</span>
+              <span class="tabular-nums font-bold text-slate-700">${item.display}</span>
+            </div>
+            <div class="w-full h-5 bg-concrete-100 border border-concrete-300 relative overflow-hidden">
+              <div class="h-full ${barColor} transition-all duration-300 flex items-center justify-end pr-2" style="width: ${widthPct}%;">
+                <span class="text-[10px] font-display font-bold text-white tabular-nums">${item.years === 70 && item.renewable ? '∞' : item.years + 'T'}</span>
+              </div>
+            </div>
+          `;
+          ganttContainer.appendChild(row);
+        });
+      };
+
+      calcTypeEl.addEventListener('change', renderCalculatorAndGantt);
+      calcYearEl.addEventListener('input', renderCalculatorAndGantt);
+
+      document.querySelectorAll('.year-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const yr = btn.getAttribute('data-year-preset');
+          calcYearEl.value = yr;
+          document.querySelectorAll('.year-preset-btn').forEach((b) => {
+            b.classList.remove('bg-blueprint-900', 'text-white');
+            b.classList.add('bg-white', 'text-blueprint-900');
+          });
+          btn.classList.remove('bg-white', 'text-blueprint-900');
+          btn.classList.add('bg-blueprint-900', 'text-white');
+          renderCalculatorAndGantt();
+        });
+      });
+
+      renderCalculatorAndGantt();
+
+      // =========================================================================
+      // 4. DATA & INTERAKSI MODUL 03: ALUR KONSTRUKSI DJKI
+      // =========================================================================
+      const workflowData = [
+        {
+          badge: 'TAHAP 01 // SURVEI AWAL',
+          est: 'ESTIMASI: 1–2 MINGGU PRA-PENGAJUAN',
+          title: 'Penelusuran Pangkalan Data (Prior Art & Clearance Search)',
+          desc: 'Sebelum mengajukan permohonan, pemohon wajib melakukan penelusuran pada Pangkalan Data Kekayaan Intelektual (PDKI) Indonesia maupun basis data global (WIPO Patentscope / Global Brand Database) untuk memastikan kebaruan invensi atau ketiadaan persamaan pada pokoknya pada merek.',
+          risk: 'Jangan memublikasikan invensi paten dalam jurnal ilmiah, seminar, atau pameran konstruksi sebelum tanggal penerimaan (filing date) diperoleh, karena pengungkapan diri sendiri dapat menggugurkan syarat kebaruan.',
+          checklist: [
+            'Pengecekan kata kunci & klasifikasi IPC (untuk Paten) atau Kelas Nice (untuk Merek).',
+            'Analisis dokumen pembanding (prior art) guna merumuskan klaim yang spesifik.',
+            'Verifikasi kepemilikan hak (inventor/pencipta vs. pemberi kerja/institusi).'
+          ]
+        },
+        {
+          badge: 'TAHAP 02 // PENGAJUAN DARING',
+          est: 'ESTIMASI: HARI KE-1 (FILING DATE)',
+          title: 'Pengajuan Permohonan Elektronik (e-Filing DJKI)',
+          desc: 'Permohonan diajukan secara daring melalui sistem e-Filing DJKI (dgip.go.id) dengan mengunggah seluruh dokumen spesifikasi teknis, etiket merek, atau gambar desain beserta bukti pembayaran biaya penerimaan negara bukan pajak (PNBP).',
+          risk: 'Kesalahan penentuan kelas barang/jasa pada Merek atau ketidakjelasan penyusunan Klaim (Claims) pada Paten akan mempersempit ruang lingkup perlindungan hukum di kemudian hari.',
+          checklist: [
+            'Formulir permohonan elektronik & bukti bayar kode billing PNBP.',
+            'Spesifikasi Paten lengkap (Judul, Latar Belakang, Uraian Singkat, Uraian Lengkap, Klaim, Abstrak, Gambar Teknik).',
+            'Surat Pernyataan Kepemilikan dan Surat Pengalihan Hak (jika pemohon adalah badan hukum/perusahaan).'
+          ]
+        },
+        {
+          badge: 'TAHAP 03 // VERIFIKASI ADMINISTRASI',
+          est: 'ESTIMASI: 14–30 HARI KERJA',
+          title: 'Pemeriksaan Formalitas & Kelengkapan Minimum',
+          desc: 'Pemeriksa administrasi DJKI memverifikasi kelengkapan persyaratan fisik dan administratif dokumen yang diunggah. Jika syarat minimum terpenuhi, permohonan memperoleh Tanggal Penerimaan (Filing Date) yang menjadi patokan prioritas hukum.',
+          risk: 'Keterlambatan melengkapi kekurangan dokumen formalitas dalam tenggang waktu yang diberikan DJKI berakibat permohonan dianggap ditarik kembali.',
+          checklist: [
+            'Validasi identitas pemohon (KTP / Akta Pendirian Badan Hukum).',
+            'Kesesuaian format gambar teknik (hitam-putih tanpa teks keterangan berlebih untuk Paten).',
+            'Surat Kuasa Konsultan HKI terdaftar (apabila diajukan melalui kuasa).'
+          ]
+        },
+        {
+          badge: 'TAHAP 04 // KETERBUKAAN PUBLIK',
+          est: 'ESTIMASI: 2 BULAN (MEREK) / 6 BULAN (PATEN)',
+          title: 'Pengumuman dalam Berita Resmi DJKI',
+          desc: 'Permohonan yang lolos pemeriksaan formalitas diumumkan secara resmi pada Berita Resmi Merek, Paten, atau Desain Industri. Pada fase ini, masyarakat atau pihak ketiga berhak mengajukan keberatan (oposisi) tertulis disertai bukti.',
+          risk: 'Jika terdapat oposisi dari kompetitor selama masa pengumuman, pemohon wajib menyusun sanggahan hukum yang didukung bukti teknis yang kuat.',
+          checklist: [
+            'Pemantauan status pengumuman pada portal PDKI secara berkala.',
+            'Penyiapan tanggapan tertulis apabila muncul keberatan/oposisi dari pihak ketiga.',
+            'Pengajuan permohonan Pemeriksaan Substantif Paten (paling lambat 36 bulan sejak filing date).'
+          ]
+        },
+        {
+          badge: 'TAHAP 05 // UJI KELAYAKAN TEKNIS',
+          est: 'ESTIMASI: 6–30 BULAN (TERGANTUNG REZIM)',
+          title: 'Pemeriksaan Substantif oleh Pemeriksa Ahli',
+          desc: 'Pemeriksa ahli DJKI menguji pemenuhan syarat substantif: kebaruan, langkah inventif, dan keterterapan industri (untuk Paten); daya pembeda dan iktikad baik (untuk Merek); atau kebaruan konfigurasi estetis (untuk Desain Industri).',
+          risk: 'Pemeriksa dapat menerbitkan surat pemberitahuan penolakan sementara (office action). Pemohon harus merespons dengan amandemen klaim atau argumentasi teknis dalam batas waktu ketat.',
+          checklist: [
+            'Evaluasi korespondensi teknis (Office Action) dari Pemeriksa Paten/Merek.',
+            'Amandemen klaim paten agar tidak tumpang tindih dengan dokumen pembanding.',
+            'Konfirmasi persetujuan untuk diberi sertifikat (Notice of Allowance).'
+          ]
+        },
+        {
+          badge: 'TAHAP 06 // LEGALISASI & PEMELIHARAAN',
+          est: 'ESTIMASI: SERTIFIKAT ELEKTRONIK TERBIT',
+          title: 'Penerbitan Sertifikat & Manajemen Aset HKI',
+          desc: 'DJKI menerbitkan Sertifikat Hak Kekayaan Intelektual elektronik sebagai bukti hak eksklusif yang sah. Pemegang hak dapat memberikan lisensi, mengalihkan hak, atau melakukan penegakan hukum terhadap pelanggaran.',
+          risk: 'Khusus Paten, kelalaian membayar biaya pemeliharaan tahunan (annuity) menyebabkan paten dihapus/batal sebelum masa 20 tahun berakhir. Khusus Merek, tidak digunakan selama 3 tahun berturut-turut dapat menjadi dasar gugatan penghapusan (non-use).',
+          checklist: [
+            'Pengarsipan Sertifikat Elektronik HKI pada aset perusahaan.',
+            'Penjadwalan pembayaran biaya tahunan Paten (Annuity Schedule).',
+            'Pencatatan perjanjian lisensi di DJKI apabila dikomersialisasikan pihak lain.'
+          ]
+        }
+      ];
+
+      const stepButtons = document.querySelectorAll('.step-btn');
+      const wfBadge = document.getElementById('wf-badge');
+      const wfEst = document.getElementById('wf-est');
+      const wfTitle = document.getElementById('wf-title');
+      const wfDesc = document.getElementById('wf-desc');
+      const wfRisk = document.getElementById('wf-risk');
+      const wfChecklist = document.getElementById('wf-checklist');
+
+      const renderWorkflowStep = (idx) => {
+        const item = workflowData[idx];
+        if (!item) return;
+
+        stepButtons.forEach((b, i) => {
+          const codeSpan = b.querySelector('span:first-child');
+          if (i === idx) {
+            b.classList.remove('border', 'border-concrete-300', 'bg-concrete-50', 'text-blueprint-900');
+            b.classList.add('border-2', 'border-blueprint-900', 'bg-blueprint-900', 'text-white');
+            if (codeSpan) {
+              codeSpan.classList.remove('text-survey-600');
+              codeSpan.classList.add('text-hazard-500');
+            }
+          } else {
+            b.classList.remove('border-2', 'border-blueprint-900', 'bg-blueprint-900', 'text-white');
+            b.classList.add('border', 'border-concrete-300', 'bg-concrete-50', 'text-blueprint-900');
+            if (codeSpan) {
+              codeSpan.classList.remove('text-hazard-500');
+              codeSpan.classList.add('text-survey-600');
+            }
+          }
+        });
+
+        wfBadge.textContent = item.badge;
+        wfEst.textContent = item.est;
+        wfTitle.textContent = item.title;
+        wfDesc.textContent = item.desc;
+        wfRisk.textContent = item.risk;
+
+        wfChecklist.innerHTML = item.checklist
+          .map(
+            (chk) => `
+            <li class="flex items-start gap-2.5">
+              <span class="w-4 h-4 mt-0.5 bg-blueprint-900 text-hazard-500 inline-flex items-center justify-center text-[10px] font-bold shrink-0 rounded-[2px]">✓</span>
+              <span>${chk}</span>
+            </li>
+          `
+          )
+          .join('');
+      };
+
+      stepButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const stepIdx = parseInt(btn.getAttribute('data-step'), 10);
+          renderWorkflowStep(stepIdx);
+        });
+      });
+
+      renderWorkflowStep(0);
+
+      // =========================================================================
+      // 5. DATA & INTERAKSI MODUL 04: STUDI KASUS & KUIS DIAGNOSTIK
+      // =========================================================================
+      const caseScenarios = [
+        {
+          tag: 'SKENARIO #01 // INOVASI METODE KONSTRUKSI',
+          question: 'Seorang insinyur sipil merancang sistem sambungan bekisting (formwork) modular berbahan komposit yang memiliki mekanisme penguncian cepat baru sehingga memangkas waktu pengecoran kolom hingga 40%. Perlindungan utama apa yang harus diajukan untuk melindungi fungsi teknis mekanisme penguncian tersebut?',
+          options: [
+            { text: 'A. Hak Cipta (karena berupa rancangan teknik)', correct: false },
+            { text: 'B. Paten / Paten Sederhana (melindungi solusi teknis & mekanisme fungsional)', correct: true },
+            { text: 'C. Desain Industri (melindungi bentuk estetis luar)', correct: false },
+            { text: 'D. Merek Dagang (melindungi identitas produk)', correct: false }
+          ],
+          explanation: 'Tepat! <strong>Paten / Paten Sederhana</strong> melindungi invensi di bidang teknologi yang memecahkan masalah teknis secara fungsional (mekanisme penguncian cepat). Hak Cipta hanya melindungi gambar kerjanya, sedangkan Desain Industri hanya melindungi penampilan estetis luar, bukan fungsi teknis.'
+        },
+        {
+          tag: 'SKENARIO #02 // FORMULA MATERIAL BETON INTERNAL',
+          question: 'Sebuah perusahaan beton pracetak (precast) menemukan komposisi zat aditif kimia khusus yang membuat beton mencapai kuat tekan rencana dalam 3 hari. Komposisi tersebut tidak dapat diketahui dari produk akhir dan perusahaan memilih menyimpannya secara tertutup di laboratorium internal tanpa memublikasikan formulanya ke publik. Rezim HKI apa yang digunakan?',
+          options: [
+            { text: 'A. Rahasia Dagang (Trade Secret)', correct: true },
+            { text: 'B. Paten Biasa (wajib memublikasikan spesifikasi penuh)', correct: false },
+            { text: 'C. Indikasi Geografis', correct: false },
+            { text: 'D. Desain Tata Letak Sirkuit Terpadu', correct: false }
+          ],
+          explanation: 'Benar! <strong>Rahasia Dagang (UU No. 30 Tahun 2000)</strong> adalah pilihan strategis ketika formula sulit direkayasa balik (reverse-engineered) dan perusahaan ingin menghindari kewajiban pengungkapan publik (disclosure) sebagaimana disyaratkan pada Paten, sehingga perlindungan berlaku tanpa batas waktu selama kerahasiaan dijaga.'
+        },
+        {
+          tag: 'SKENARIO #03 // IDENTITAS PRODUK & PERANGKAT LUNAK BIM',
+          question: 'Sebuah konsultan rekayasa mengembangkan perangkat lunak analisis struktur mandiri serta memberi nama komersial "STRUKTURA-PRO" beserta logo khusus untuk dipasarkan ke kontraktor. Kombinasi perlindungan HKI apa yang paling komprehensif?',
+          options: [
+            { text: 'A. Desain Industri untuk kode sumber & PVT untuk logo', correct: false },
+            { text: 'B. Hak Cipta untuk kode sumber perangkat lunak & Merek untuk nama/logo "STRUKTURA-PRO"', correct: true },
+            { text: 'C. Rahasia Dagang untuk logo & Indikasi Geografis untuk perangkat lunak', correct: false },
+            { text: 'D. DTLST untuk nama produk & Hak Cipta untuk sirkuit', correct: false }
+          ],
+          explanation: 'Akurat! Berdasarkan <strong>UU No. 28 Tahun 2014</strong>, program komputer dilindungi sebagai objek <strong>Hak Cipta</strong> (selama 50 tahun sejak pengumuman), sementara nama dan logo komersial dilindungi melalui pendaftaran <strong>Merek (UU No. 20 Tahun 2016)</strong> pada Kelas 9 / Kelas 42.'
+        }
+      ];
+
+      let currentCaseIdx = 0;
+      const caseCounter = document.getElementById('case-counter');
+      const caseTag = document.getElementById('case-tag');
+      const caseQuestion = document.getElementById('case-question');
+      const caseOptions = document.getElementById('case-options');
+      const caseFeedback = document.getElementById('case-feedback');
+      const nextCaseBtn = document.getElementById('next-case-btn');
+      const caseNavBtns = document.querySelectorAll('.case-nav-btn');
+
+      const loadCase = (idx) => {
+        currentCaseIdx = idx;
+        const sc = caseScenarios[idx];
+        caseCounter.textContent = `KASUS 0${idx + 1} / 0${caseScenarios.length}`;
+        caseTag.textContent = sc.tag;
+        caseQuestion.textContent = sc.question;
+
+        caseNavBtns.forEach((b, i) => {
+          if (i === idx) {
+            b.className = 'case-nav-btn px-2.5 py-1 text-xs font-display font-bold bg-hazard-500 text-blueprint-950 rounded-[2px]';
+          } else {
+            b.className = 'case-nav-btn px-2.5 py-1 text-xs font-display font-bold bg-blueprint-800 text-white border border-concrete-400/40 rounded-[2px]';
+          }
+        });
+
+        caseFeedback.innerHTML = `
+          <p class="text-sm text-concrete-300 leading-relaxed">
+            Pilih salah satu opsi di panel kiri untuk memverifikasi ketepatan strategi perlindungan hukum berdasarkan regulasi HKI Indonesia.
+          </p>
+        `;
+
+        caseOptions.innerHTML = '';
+        sc.options.forEach((opt, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left p-3.5 border border-concrete-400/40 bg-blueprint-900 hover:border-hazard-500 text-concrete-100 text-xs sm:text-sm rounded-[2px] transition font-medium';
+          btn.textContent = opt.text;
+          btn.addEventListener('click', () => {
+            // Reset style opsi
+            Array.from(caseOptions.children).forEach((child, cIdx) => {
+              const isRight = sc.options[cIdx].correct;
+              child.classList.remove('border-concrete-400/40', 'bg-blueprint-900', 'border-emerald-400', 'bg-emerald-950/60', 'border-survey-500', 'bg-survey-600/20');
+              if (isRight) {
+                child.classList.add('border-emerald-400', 'bg-emerald-950/60', 'text-white');
+              } else if (cIdx === optIdx && !isRight) {
+                child.classList.add('border-survey-500', 'bg-survey-600/20', 'text-white');
+              } else {
+                child.classList.add('border-concrete-400/30', 'bg-blueprint-900/60', 'opacity-70');
+              }
+            });
+
+            const statusBadge = opt.correct
+              ? '<span class="inline-block px-2 py-0.5 bg-emerald-500 text-blueprint-950 font-display font-bold text-xs rounded-[2px] mb-2">STATUS: SESUAI SPESIFIKASI HUKUM</span>'
+              : '<span class="inline-block px-2 py-0.5 bg-survey-500 text-white font-display font-bold text-xs rounded-[2px] mb-2">STATUS: PERLU KOREKSI REZIM HKI</span>';
+
+            caseFeedback.innerHTML = `
+              ${statusBadge}
+              <p class="text-xs sm:text-sm text-concrete-100 leading-relaxed">${sc.explanation}</p>
+            `;
+          });
+          caseOptions.appendChild(btn);
+        });
+      };
+
+      caseNavBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          loadCase(parseInt(btn.getAttribute('data-case'), 10));
+        });
+      });
+
+      nextCaseBtn.addEventListener('click', () => {
+        const nextIdx = (currentCaseIdx + 1) % caseScenarios.length;
+        loadCase(nextIdx);
+      });
+
+      loadCase(0);
+
+      // =========================================================================
+      // 6. DATA & FILTER MODUL 05: PUSTAKA REFERENSI
+      // =========================================================================
+      const referencesData = [
+        {
+          code: 'UU 28/2014',
+          category: 'nasional',
+          title: 'Undang-Undang Republik Indonesia Nomor 28 Tahun 2014 tentang Hak Cipta',
+          institution: 'Pemerintah Republik Indonesia (Lembaran Negara RI Tahun 2014 No. 266)',
+          url: 'https://peraturan.bpk.go.id/Details/38690',
+          urlLabel: 'JDIH BPK RI'
+        },
+        {
+          code: 'UU 13/2016 & UU 65/2024',
+          category: 'nasional',
+          title: 'Undang-Undang Nomor 13 Tahun 2016 tentang Paten sebagaimana diubah dengan UU No. 6 Tahun 2023 dan UU No. 65 Tahun 2024 tentang Perubahan Ketiga atas UU Paten',
+          institution: 'Pemerintah Republik Indonesia',
+          url: 'https://peraturan.bpk.go.id/',
+          urlLabel: 'JDIH BPK RI'
+        },
+        {
+          code: 'UU 20/2016',
+          category: 'nasional',
+          title: 'Undang-Undang Republik Indonesia Nomor 20 Tahun 2016 tentang Merek dan Indikasi Geografis',
+          institution: 'Pemerintah Republik Indonesia (Lembaran Negara RI Tahun 2016 No. 252)',
+          url: 'https://peraturan.bpk.go.id/Details/37595',
+          urlLabel: 'JDIH BPK RI'
+        },
+        {
+          code: 'UU 31/2000',
+          category: 'nasional',
+          title: 'Undang-Undang Republik Indonesia Nomor 31 Tahun 2000 tentang Desain Industri',
+          institution: 'Pemerintah Republik Indonesia (Lembaran Negara RI Tahun 2000 No. 243)',
+          url: 'https://peraturan.bpk.go.id/Details/44943',
+          urlLabel: 'JDIH BPK RI'
+        },
+        {
+          code: 'UU 30/2000',
+          category: 'nasional',
+          title: 'Undang-Undang Republik Indonesia Nomor 30 Tahun 2000 tentang Rahasia Dagang',
+          institution: 'Pemerintah Republik Indonesia (Lembaran Negara RI Tahun 2000 No. 242)',
+          url: 'https://peraturan.bpk.go.id/Details/44942',
+          urlLabel: 'JDIH BPK RI'
+        },
+        {
+          code: 'UU 32/2000',
+          category: 'nasional',
+          title: 'Undang-Undang Republik Indonesia Nomor 32 Tahun 2000 tentang Desain Tata Letak Sirkuit Terpadu',
+          institution: 'Pemerintah Republik Indonesia (Lembaran Negara RI Tahun 2000 No. 244)',
+          url: 'https://peraturan.bpk.go.id/Details/44944',
+          urlLabel: 'JDIH BPK RI'
+        },
+        {
+          code: 'UU 29/2000',
+          category: 'nasional',
+          title: 'Undang-Undang Republik Indonesia Nomor 29 Tahun 2000 tentang Perlindungan Varietas Tanaman',
+          institution: 'Pemerintah Republik Indonesia (Lembaran Negara RI Tahun 2000 No. 241)',
+          url: 'https://peraturan.bpk.go.id/Details/44941',
+          urlLabel: 'JDIH BPK RI'
+        },
+        {
+          code: 'DJKI-RI',
+          category: 'institusi',
+          title: 'Portal Resmi Direktorat Jenderal Kekayaan Intelektual & Pangkalan Data Kekayaan Intelektual (PDKI)',
+          institution: 'Kementerian Hukum Republik Indonesia',
+          url: 'https://www.dgip.go.id/',
+          urlLabel: 'dgip.go.id'
+        },
+        {
+          code: 'WIPO / TRIPS',
+          category: 'institusi',
+          title: 'What is Intellectual Property? (WIPO Publication) & Agreement on Trade-Related Aspects of Intellectual Property Rights (TRIPS)',
+          institution: 'World Intellectual Property Organization (WIPO) & World Trade Organization (WTO)',
+          url: 'https://www.wipo.int/about-ip/en/',
+          urlLabel: 'wipo.int'
+        }
+      ];
+
+      const refTbody = document.getElementById('references-tbody');
+      const refFilterBtns = document.querySelectorAll('.ref-filter-btn');
+
+      const renderReferences = (filter) => {
+        const filtered = filter === 'all' ? referencesData : referencesData.filter((r) => r.category === filter);
+        refTbody.innerHTML = filtered
+          .map(
+            (ref) => `
+            <tr class="hover:bg-concrete-50 transition">
+              <td class="p-3.5 border-r border-concrete-300 font-display font-bold text-blueprint-900 tabular-nums align-top">
+                <span class="px-2 py-0.5 bg-blueprint-900 text-hazard-500 text-xs rounded-[2px] inline-block">${ref.code}</span>
+              </td>
+              <td class="p-3.5 border-r border-concrete-300 font-medium text-blueprint-900 align-top leading-snug">
+                ${ref.title}
+              </td>
+              <td class="p-3.5 border-r border-concrete-300 text-slate-600 text-xs align-top">
+                ${ref.institution}
+              </td>
+              <td class="p-3.5 align-top font-display text-xs">
+                <a href="${ref.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-survey-600 hover:text-blueprint-900 underline">
+                  <span>${ref.urlLabel}</span>
+                  <span>↗</span>
+                </a>
+              </td>
+            </tr>
+          `
+          )
+          .join('');
+      };
+
+      refFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-ref-filter');
+          refFilterBtns.forEach((b) => {
+            b.className = 'ref-filter-btn px-3 py-1.5 text-xs font-display font-bold bg-concrete-100 text-blueprint-900 border border-concrete-300 rounded-[2px]';
+          });
+          btn.className = 'ref-filter-btn px-3 py-1.5 text-xs font-display font-bold bg-blueprint-900 text-white rounded-[2px]';
+          renderReferences(filter);
+        });
+      });
+
+      renderReferences('all');
+    });
+  </script>
+</body>
+</html>
